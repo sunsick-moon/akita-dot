@@ -1,30 +1,30 @@
-root=#19120c,#19120c
-border=#efe0d6,#261e18
-window=#efe0d6,#261e18
-shadow=#19120c,#19120c
+root=#1a1110,#1a1110
+border=#f1dfdb,#271d1c
+window=#f1dfdb,#271d1c
+shadow=#1a1110,#1a1110
 
-title=#ffb77b,#19120c
+title=#ffb4a7,#1a1110
 
-button=#efe0d6,#6c3a05
-actbutton=#4d2700,#ffb77b
-compactbutton=#efe0d6,#312822
+button=#f1dfdb,#733429
+actbutton=#561e15,#ffb4a7
+compactbutton=#f1dfdb,#322826
 
-checkbox=#efe0d6,#19120c
-actcheckbox=#4d2700,#ffb77b
+checkbox=#f1dfdb,#1a1110
+actcheckbox=#561e15,#ffb4a7
 
-entry=#efe0d6,#261e18
-disentry=#9e8e82,#261e18
+entry=#f1dfdb,#271d1c
+disentry=#a08c89,#271d1c
 
-label=#d6c3b6,#19120c
+label=#d8c2be,#1a1110
 
-listbox=#efe0d6,#261e18
-actlistbox=#efe0d6,#261e18
+listbox=#f1dfdb,#271d1c
+actlistbox=#f1dfdb,#271d1c
 
-sellistbox=#efe0d6,#5a422e
-actsellistbox=#ffb77b,#19120c
+sellistbox=#f1dfdb,#5d3f3a
+actsellistbox=#ffb4a7,#1a1110
 
-textbox=#efe0d6,#261e18
-acttextbox=#4d2700,#ffb77b
+textbox=#f1dfdb,#271d1c
+acttextbox=#561e15,#ffb4a7
 
-helpline=#d6c3b6,#19120c
-roottext=#efe0d6,#19120c
+helpline=#d8c2be,#1a1110
+roottext=#f1dfdb,#1a1110

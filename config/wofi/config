@@ -1,22 +1,23 @@
-# --- Modo y Comportamiento Principal ---
-mode=drun
+# --- Modes and main behaviors ---
+show=drun
 prompt=Buscar...
 term=kitty
 
-# --- Íconos ---
-allow-images=true
-image-size=24
+# --- Icons ---
+allow_images=true
+image_size=24
 
-# --- Búsqueda y Ordenamiento ---
+# --- Search and sort ---
 matching=contains
 insensitive=true
 
-# --- Geometría y Posición ---
+# --- Geometry and position ---
 width=50%
 height=50%
-location=top
+location=center
 
-# --- Comportamiento Visual / Sway & Hyprland ---
+# --- Visual behavior / Sway & Hyprland ---
 layer=top
-hide_scroll=true
+hide_scroll=false
 no_actions=true
+normal_window=true

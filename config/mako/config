@@ -1,6 +1,16 @@
-font=monospace 10
-background-color=#282a36ff
-text-color=#f8f8f2ff
-border-color=#6272a4ff
+font=Inter 11
+
+background-color=#1a1110
+text-color=#f1dfdb
+border-color=#ffb4a7
+progress-color=over #ffb4a7
+
 border-size=2
+border-radius=8
+padding=10
+margin=10
+
 default-timeout=5000
+
+anchor=top-right
+max-visible=4

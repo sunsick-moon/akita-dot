@@ -3,10 +3,10 @@ local colors = require("colors")
 
 hl.config({
     general = {
-        gaps_in          = 5,
-        gaps_out         = 5,
+        gaps_in          = 2,
+        gaps_out         = 3,
 
-        border_size      = 2,
+        border_size      = 0,
 
         col              = {
             active_border = colors.active_border,
@@ -14,19 +14,15 @@ hl.config({
         },
 
         resize_on_border = true,
-
-        -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
         allow_tearing    = false,
-
-        layout           = "scrolling",
     },
 
     decoration = {
-        rounding         = 7,
-        rounding_power   = 1.5,
+        rounding         = 5,
+        rounding_power   = 2,
 
-        active_opacity   = 0.93,
-        inactive_opacity = 0.90,
+        active_opacity   = 1,
+        inactive_opacity = 0.9,
 
         shadow           = {
             enabled      = false,
@@ -38,9 +34,13 @@ hl.config({
         blur             = {
             new_optimizations = true,
             enabled  = true,
-            size     = 3,
+            size     = 4,
             passes   = 3,
             vibrancy = 1,
         },
+    },
+    misc = {
+        session_lock_xray = true,
+        session_lock_blur = true,
     },
 })

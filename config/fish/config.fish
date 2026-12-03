@@ -9,9 +9,23 @@
 # jorgebucaran/done (bootstrapped by install_dependencies.sh).
 
 if status is-interactive
-    # Run fastfetch as the welcome message, like CachyOS does.
     function fish_greeting
-        fastfetch
+        set -l gold (set_color -o yellow)
+        set -l purple (set_color -o magenta)
+        set -l cyan (set_color cyan)
+        set -l dim (set_color brblack)
+        set -l reset (set_color normal)
+
+        echo ""
+        echo "   $dim.  *      $purple     .-------.     $dim    *   .$reset"
+        echo "   $dim     .    $purple    /         \\    $dim  .     $reset"
+        echo "   $dim  *       $purple   |           |   $dim     *  $reset"
+        echo "   $dim     *    $gold  _L___________L_  $dim  .     $reset"
+        echo "   $dim  .      $purple (_______________) $dim     *  $reset"
+        echo "   $cyan                                                  $reset"
+        echo "   $cyan $reset     $gold ¡Buenos días estrellitas,$reset                     $cyan $reset"
+        echo "   $cyan $reset     $gold la tierra les dice hola!$reset                  $cyan $reset"
+        echo "   $cyan                                                  $reset"
     end
 
     # "done" plugin (https://github.com/jorgebucaran/done): notifies you when
@@ -101,3 +115,4 @@ alias tb='nc termbin.com 9999'
 
 abbr -a hval "hyprctl eval ''"
 abbr -a matu-nmtui "NEWT_COLORS=(string join ' ' (cat ~/.config/nmtui/palette)) nmtui"
+set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/ssh-agent.socket"

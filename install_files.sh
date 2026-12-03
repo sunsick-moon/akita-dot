@@ -4,7 +4,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 copy_folders() {
     local f_names=(
         fastfetch fish gtk-3.0 gtk-4.0 hypr kitty mako matugen
-        nmtui scripts superfile uwsm waybar waypaper wofi xdg-desktop-portal
+        nmtui scripts superfile uwsm waybar waypaper wofi xdg-desktop-portal kanshi
     )
 
     local failed=()

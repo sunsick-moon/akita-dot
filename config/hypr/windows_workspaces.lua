@@ -1,11 +1,13 @@
+local colors = require("colors")
 ---- Windows and workspaces ----
-
+-- Tags
+--[[
 hl.window_rule({
     match = {
         class = "^org.kde.dolphin$",
     },
     tag = "+filemanager",
-})
+})]]
 
 hl.window_rule({
     match = {
@@ -22,9 +24,26 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    match = {
+        class = "codium",
+    },
+    tag = "+transparency",
+})
+
+-- Rules
+hl.window_rule({
     match = {  tag = "filemanager", },
     float = true,
     center = true,
+    size = {"(monitor_w*0.85)", "(monitor_h*0.75)"}
+})
+
+hl.window_rule({
+    match = {  class = "kittyfloat", },
+    float = true,
+    center = true,
+    border_size = 2,
+    border_color = colors.active_border .. " " .. colors.inactive_border,
     size = {"(monitor_w*0.85)", "(monitor_h*0.75)"}
 })
 
@@ -36,35 +55,20 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    match = {  class = "filemanager", },
+    match = {  tag = "transparency", },
+    opacity = "0.90 override"
+ 
+})
+
+hl.window_rule({
+    match = { class = "wofi" },
     float = true,
     center = true,
-    size = {"(monitor_w*0.85)", "(monitor_h*0.75)"}
+    animation = "popin 100%",
 })
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
--- Community fix: JetBrains IDEs (and several other XWayland/Chromium-based
--- apps) steal focus back on popups/drags because XWayland windows grab focus
--- the instant they map. Documented on the Arch Wiki Hyprland page.
+-- Fixes
 -- See: https://wiki.archlinux.org/title/Hyprland#Jetbrains_apps_focus_issues
 hl.window_rule({
     name  = "fix-xwayland-steal-focus",

@@ -46,7 +46,7 @@ case "$1" in
         eval "$cmd"
         ;;
     *)
-        IFS=":" read -r icon cmd <<< "${ACTIONS[$current]}"
-        printf '{"text": "%s", "tooltip": "Acción: %s\\n(Usa scroll para cambiar)"}\n' "$icon" "$current"
+         IFS=":" read -r icon cmd <<< "${ACTIONS[$current]}"
+        printf '{"text": "<span font=\\"13\\">%s</span>", "tooltip": "Acción: %s\\n(Usa scroll para cambiar)"}\n' "$icon" "$current"
         ;;
 esac
