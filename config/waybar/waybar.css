@@ -1,0 +1,19 @@
+@define-color primary #ffb4a7;
+@define-color primary-container #ffdad4;
+
+@define-color secondary #e7bdb5;
+@define-color secondary-container #ffdad4;
+
+@define-color tertiary #ddc48c;
+@define-color tertiary-container #fae0a6;
+
+@define-color on-surface #f1dfdb;
+
+@define-color background #1a1110;
+
+@define-color outline #a08c89;
+@define-color outline-variant #534340;
+
+@define-color inverse-surface #f1dfdb;
+@define-color inverse-on-surface #392e2c;
+@define-color inverse-primary #904b3f;
