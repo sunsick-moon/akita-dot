@@ -6,7 +6,7 @@ hl.config({
         gaps_in          = 2,
         gaps_out         = 3,
 
-        border_size      = 0,
+        border_size      = 2,
 
         col              = {
             active_border = colors.active_border,
@@ -34,10 +34,19 @@ hl.config({
         blur             = {
             new_optimizations = true,
             enabled  = true,
-            size     = 4,
-            passes   = 3,
-            vibrancy = 1,
+            size     = 8,
+            passes   = 2,
+            vibrancy = 0.5,
+            variant  = "kawase",
+            xray = true
         },
+
+        glow = {
+            enabled = false,
+            color = { colors = { colors.active_border, colors.active_border }, angle = 20 },
+            range = 15,
+            render_power = 4
+        }
     },
     misc = {
         session_lock_xray = true,
