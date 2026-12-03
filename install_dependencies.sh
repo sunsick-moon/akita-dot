@@ -1,47 +1,37 @@
 #!/bin/bash
 set -e
 
-# IMPORTANTE: este script ya NO se vuelve a ejecutar completo como root.
-# Escalamos con `sudo` solo en los comandos puntuales que lo necesitan
-# (pacman, systemctl, gpasswd...). Si todo el script corriera como root,
-# $HOME pasaría a ser /root (comportamiento por defecto de sudo en Arch) y
-# cosas como el clone de LazyVim o los plugins de fish terminarían
-# instalados para el usuario root en vez de para ti.
 if [[ $EUID -eq 0 ]]; then
     echo "No ejecutes este script como root/con sudo directamente." >&2
     echo "Ejecútalo como tu usuario normal; se te pedirá la contraseña cuando haga falta." >&2
     exit 1
 fi
 
-paquetes() {
+install_packages() {
     local pkgs=(
-        # Hyprland ecosystem (hyprland/sddm se preguntan aparte, ver más abajo)
+        # Hyprland Ecosystem
         hypridle hyprlock hyprpaper hyprpolkitagent hyprshutdown
         hyprland-qt-support xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
 
-        # Audio (Pipewire + Wireplumber: sin esto no hay sonido en Hyprland)
-        # realtime-privileges crea el grupo "realtime" que install_files.sh
-        # usa para darte prioridad de audio en tiempo real.
+        # Audio
         pipewire pipewire-alsa pipewire-pulse realtime-privileges wireplumber
 
-        # Apps y utilidades base de la rice
+        # Applications and Utilities
         ark bat dolphin dos2unix eza fastfetch fish git gnome-themes-extra
-        grim inter-font jq kitty libappindicator mako matugen nautilus
+        grim jq kitty libappindicator mako matugen nautilus
         networkmanager nvim reflector slurp superfile tuned uwsm waybar
-        waypaper wl-clipboard wofi
+        waypaper wl-clipboard wofi cliphist wl-clipboard git nano librsvg man
 
-        # Teclado multimedia / brillo / reproductores (usados en input_mapping.lua)
+        # Multimedia Keys, Brightness, and Media Players
         brightnessctl playerctl
 
-        # Theming GTK/Qt consistente (adw-gtk3 para gtk-3.0, qt6ct para Qt)
-        adw-gtk-theme qt5-wayland qt6-wayland qt6ct
+        # GTK and Qt Theming
+        adw-gtk-theme qt5-wayland qt6-wayland qt6ct papirus-icon-theme
 
-        # Fuentes: nerd font + fallback de glifos/emoji para que no salgan
-        # cuadraditos en vez de iconos (ver "Squares instead of text" en la
-        # ArchWiki de Hyprland)
-        noto-fonts noto-fonts-emoji ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols
+        # Fonts
+        noto-fonts noto-fonts-emoji ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols inter-font
 
-        # Varios
+        # Miscellaneous
         xdg-user-dirs
     )
 
@@ -73,10 +63,6 @@ paquetes() {
     echo "Todos los paquetes se instalaron correctamente."
 }
 
-# Instala un paquete solo si no está ya presente, preguntando antes.
-# Esto es lo que pide la tarea para Hyprland y SDDM: si ya los tienes
-# (por ejemplo vienes de una distro que ya trae Hyprland, o usas otro DM),
-# el script no toca nada; si no los tiene, te deja decidir.
 install_optional() {
     local label="$1" pkg="$2"
 
@@ -104,9 +90,7 @@ install_optional() {
     esac
 }
 
-# Fisher + plugins de fish (pure prompt + done) usados por config/fish.
-# Se ejecuta como tu usuario, nunca como root.
-fish_plugins() {
+install_fish_plugins() {
     if ! command -v fish &>/dev/null; then
         echo "Aviso: fish no está instalado, se omiten sus plugins."
         return
@@ -135,9 +119,7 @@ case "${r,,}" in
         ;;
 esac
 
-# No usamos `set -e` aquí: si un paquete falla queremos seguir con el resto
-# del script (Hyprland/SDDM opcionales, plugins de fish) en vez de abortar.
-paquetes || echo "Aviso: algunos paquetes fallaron, revisa el listado de arriba."
+install_packages || echo "Aviso: algunos paquetes fallaron, revisa el listado de arriba."
 
 echo
 install_optional "Hyprland" hyprland
@@ -154,4 +136,4 @@ if install_optional "SDDM" sddm; then
 fi
 
 echo
-fish_plugins
+install_fish_plugins

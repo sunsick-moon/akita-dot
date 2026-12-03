@@ -47,7 +47,9 @@ gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 systemctl --user enable --now hyprpolkitagent.service
 sudo systemctl mask power-profiles-daemon
 sudo systemctl stop power-profiles-daemon
+sudo systemctl disable --now tuned-ppd.service
 sudo systemctl enable --now tuned
+xdg-user-dirs-update
 
 if command -v fish &>/dev/null && [[ "$SHELL" != *fish ]]; then
     read -r -p "¿Establecer fish como shell por defecto? (s/N): " r
