@@ -14,19 +14,36 @@ hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("pkill -SIGUSR2 waybar"))
 hl.bind(Main .. " + V", hl.dsp.exec_cmd(App.clipboard))
 hl.bind(Main .. " + SHIFT + S", hl.dsp.exec_cmd(App.shot_region))
 hl.bind(Main .. " + CTRL + SHIFT + S", hl.dsp.exec_cmd(App.shot_full))
---[[
-hl.bind(Main .. " + SHIFT + S",
-    hl.dsp.exec_cmd("mkdir -p \"$(xdg-user-dir PICTURES)/Screenshots\" && grim -t png -l 0 \"$(xdg-user-dir PICTURES)/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S.png')\""))
-hl.bind(Main .. " + CTRL + SHIFT + S",
-    hl.dsp.exec_cmd("mkdir -p \"$(xdg-user-dir PICTURES)/Screenshots\" && grim -t png -g \"$(slurp)\" \"$(xdg-user-dir PICTURES)/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S.png')\""))
-]]
--- Scrolling layout controls
-hl.bind(Main .. " + mouse_down", hl.dsp.focus({ direction = "left" }))
-hl.bind(Main .. " + mouse_up", hl.dsp.focus({ direction = "right" }))
-hl.bind(Main .. " + up", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(Main .. " + down", hl.dsp.focus({ workspace = "e-1" }))
-hl.bind(Main .. " + comma", hl.dsp.layout("swapcol l"))
-hl.bind(Main .. " + period", hl.dsp.layout("swapcol r"))
+hl.bind("SUPER + F", hl.dsp.window.fullscreen({mode = "fullscreen", action = "toggle"}))
+hl.bind("CTRL + SHIFT + ESCAPE", hl.dsp.exec_cmd("missioncenter"))
+
+-- Windows resizing dwindle
+local function w_focus(frac)
+  local w = hl.get_active_window()
+  if w == nil then return end
+
+  local mon   = w.monitor or hl.get_active_monitor()
+  local mon_x = mon.position.x
+  local mon_w = mon.width or mon.w or (mon.size and mon.size.x)
+  local win_x = w.x or (w.at and w.at.x)
+  if not (mon_w and win_x) then return end
+
+  local is_left = (win_x - mon_x) < mon_w * 0.1
+
+  local ratio = (is_left and frac or (1 - frac)) * 2
+  hl.dispatch(hl.dsp.layout("splitratio " .. ratio .. " exact"))
+end
+
+hl.bind(Main .. " + R", function() w_focus(0.33) end)
+hl.bind(Main .. " + W", function() w_focus(0.5) end)
+hl.bind(Main .. " + SHIFT + W", function() w_focus(0.75) end)
+
+-- Scrolling workspaces (mouse and keys)
+hl.bind(Main .. " + mouse_down", hl.dsp.focus({ workspace = "r-1" }))
+hl.bind(Main .. " + mouse_up",   hl.dsp.focus({ workspace = "r+1" }))
+
+hl.bind(Main .. "+ CTRL + left",  hl.dsp.focus({ workspace = "r-1" }))
+hl.bind(Main .. "+ CTRL + right", hl.dsp.focus({ workspace = "r+1" }))
 
 -- Workspaces enumeration
 for i = 1, 10 do
@@ -38,17 +55,13 @@ end
 -- Move focus with mainMod + arrow keys
 hl.bind(Main .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(Main .. " + right", hl.dsp.focus({ direction = "right" }))
--- hl.bind(Main .. " + up", hl.dsp.focus({ direction = "up" }))
--- hl.bind(Main .. " + down", hl.dsp.focus({ direction = "down" }))
+hl.bind(Main .. " + up", hl.dsp.focus({ direction = "up" }))
+hl.bind(Main .. " + down", hl.dsp.focus({ direction = "down" }))
 
 --###### And the rest or whatever #####--
 -- Example special workspace (scratchpad)
 -- hl.bind(Main .. " + S", hl.dsp.workspace.toggle_special("magic"))
 -- hl.bind(Main .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
-
--- Scroll through existing workspaces with mainMod + scroll
--- hl.bind(Main .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
--- hl.bind(Main .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(Main .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })

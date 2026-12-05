@@ -1,12 +1,14 @@
 profile undocked {
-    output eDP-1 enable mode preferred position 0,0 scale 1
+#    output eDP-1 enable mode preferred position 0,0 scale 1
 }
 
 profile docked {
-    output eDP-1 disable
-    output HDMI-A-1 enable mode 1920x1080@143.98Hz position 0,0 scale 1
+#    output eDP-1 disable
+#    output HDMI-A-1 enable mode 1920x1080@143.98Hz position 0,0 scale 1
+#    output DP-2 enable mode 1920x1080@143.98Hz position 0,0 scale 1
 }
 
 profile external-only {
-    output HDMI-A-1 enable mode 1920x1080@143.98Hz position 0,0 scale 1
+#    output HDMI-A-1 enable mode 1920x1080@143.98Hz position 0,0 scale 1
+#    output DP-2 enable mode 1920x1080@143.98Hz position 0,0 scale 1
 }

@@ -14,6 +14,7 @@ hl.config({
         },
 
         resize_on_border = true,
+        extend_border_grab_area = 25,
         allow_tearing    = false,
     },
 
@@ -38,7 +39,9 @@ hl.config({
             passes   = 2,
             vibrancy = 0.5,
             variant  = "kawase",
-            xray = true
+            xray     = false,
+            popups   = false
+
         },
 
         glow = {

@@ -20,7 +20,7 @@ install_packages() {
         ark bat dolphin dos2unix eza fastfetch fish git gnome-themes-extra
         grim jq kitty libappindicator mako matugen nautilus
         networkmanager nvim reflector slurp superfile tuned uwsm waybar
-        waypaper wl-clipboard wofi cliphist wl-clipboard git nano librsvg man
+        waypaper wl-clipboard wofi cliphist wl-clipboard git nano librsvg man kanshi
 
         # Multimedia Keys, Brightness, and Media Players
         brightnessctl playerctl

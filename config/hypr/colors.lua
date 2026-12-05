@@ -1,13 +1,13 @@
 -- ~/.config/matugen/templates/colors.lua
 return {
-    primary = "ffb4a7",
-    secondary = "e7bdb5",
-    tertiary = "ddc48c",
-    surface = "1a1110",
-    surface_variant = "534340",
-    outline = "a08c89",
+    primary = "ffb1c2",
+    secondary = "e4bdc4",
+    tertiary = "ecbe91",
+    surface = "191113",
+    surface_variant = "514346",
+    outline = "9e8c8f",
 
     -- Colores formateados listos para los bordes de Hyprland
-    active_border = "rgba(ffb4a7ff)",
-    inactive_border = "rgba(534340ff)",
+    active_border = "rgba(ffb1c2ff)",
+    inactive_border = "rgba(514346ff)",
 }

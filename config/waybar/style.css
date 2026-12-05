@@ -25,13 +25,21 @@ window#waybar {
     padding: 0 4px;
 }
 
-#network {
-    padding: 0px 5px 0px 0px;
+#workspaces button.empty {
+    opacity: 0.35;
+}
+
+#workspaces button.active {
+  opacity: 1;
 }
 
 #workspaces button:hover {
     background: alpha(@secondary-container, 0.3);
     box-shadow: 0 0 12px 2px alpha(@secondary-container, 0.6);
+}
+
+#network {
+    padding: 0px 5px 0px 0px;
 }
 
 #custom-powermenu {

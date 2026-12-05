@@ -3,7 +3,7 @@ local Apps = require("app_vars")
 ---- Autostart ----
 hl.on("hyprland.start", function ()
     -- Apps and daemons (UWSM)
-    hl.exec_cmd(Apps.terminal)
+    --hl.exec_cmd(Apps.terminal)
     hl.exec_cmd(Apps.statusbar)
     hl.exec_cmd(Apps.notify)
     hl.exec_cmd(Apps.idle)
