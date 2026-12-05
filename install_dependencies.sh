@@ -32,7 +32,7 @@ install_packages() {
         noto-fonts noto-fonts-emoji ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols inter-font
 
         # Miscellaneous
-        xdg-user-dirs
+        xdg-user-dirs gnome-keyring libsecret
     )
 
     local failed=()

@@ -49,6 +49,9 @@ sudo systemctl mask power-profiles-daemon
 sudo systemctl stop power-profiles-daemon
 sudo systemctl disable --now tuned-ppd.service
 sudo systemctl enable --now tuned
+systemctl --user daemon-reload
+systemctl --user enable --now gnome-keyring-daemon.socket
+gnome-keyring-daemon --start --components=secrets
 xdg-user-dirs-update
 
 if command -v fish &>/dev/null && [[ "$SHELL" != *fish ]]; then
