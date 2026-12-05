@@ -1,16 +1,19 @@
 font=Inter 11
 
-background-color=#1a1110
-text-color=#f1dfdb
-border-color=#ffb4a7
-progress-color=over #ffb4a7
+background-color=#191113
+text-color=#efdee0
+border-color=#ffb1c2
+progress-color=over #ffb1c2
 
-border-size=2
-border-radius=8
-padding=10
+border-size=1
+border-radius=6
+padding=8
 margin=10
+width=400
 
-default-timeout=5000
-
-anchor=top-right
+default-timeout=3800
+anchor=top-center
 max-visible=4
+icons=1
+icon-location=left
+max-visible=2

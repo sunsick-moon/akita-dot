@@ -4,7 +4,7 @@ hl.window_rule({
     match = { class = "^(spf|org\\.gnome\\.Nautilus|kittyfloat|xdg-desktop-portal-gtk|io\\.missioncenter\\.MissionCenter)$" },
     float = true,
     center = true,
-    border_size = 2,
+    border_size = 1,
     border_color = colors.active_border .. " " .. colors.inactive_border,
     opacity = "1 override 0.8 override",
     size = {"(monitor_w*0.85)", "(monitor_h*0.75)"},

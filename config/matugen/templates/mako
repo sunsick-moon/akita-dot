@@ -5,12 +5,15 @@ text-color={{ colors.on_surface.default.hex }}
 border-color={{ colors.primary.default.hex }}
 progress-color=over {{ colors.primary.default.hex }}
 
-border-size=2
-border-radius=8
-padding=10
+border-size=1
+border-radius=6
+padding=8
 margin=10
+width=400
 
-default-timeout=5000
-
-anchor=top-right
+default-timeout=3800
+anchor=top-center
 max-visible=4
+icons=1
+icon-location=left
+max-visible=2

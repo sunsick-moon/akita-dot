@@ -6,7 +6,7 @@ hl.config({
         gaps_in          = 2,
         gaps_out         = 3,
 
-        border_size      = 2,
+        border_size      = 1,
 
         col              = {
             active_border = colors.active_border,
