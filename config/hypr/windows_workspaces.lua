@@ -24,6 +24,13 @@ hl.window_rule({
     animation = "popin 100%",
 })
 
+hl.window_rule({
+    match = { class = "steam" },
+    no_anim = false,
+    no_auto_hdr = true,
+    no_blur = true
+})
+
 -- Fixes
 -- See: https://wiki.archlinux.org/title/Hyprland#Jetbrains_apps_focus_issues
 hl.window_rule({
