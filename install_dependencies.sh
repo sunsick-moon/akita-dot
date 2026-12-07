@@ -20,7 +20,7 @@ install_packages() {
         ark bat dolphin dos2unix eza fastfetch fish git gnome-themes-extra
         grim jq kitty libappindicator mako matugen nautilus
         networkmanager nvim reflector slurp superfile tuned uwsm waybar
-        waypaper wl-clipboard wofi cliphist wl-clipboard git nano librsvg man kanshi
+        waypaper wl-clipboard wofi cliphist wl-clipboard git nano librsvg man kanshi flatpak
 
         # Multimedia Keys, Brightness, and Media Players
         brightnessctl playerctl swayimg
@@ -32,7 +32,7 @@ install_packages() {
         noto-fonts noto-fonts-emoji ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols inter-font
 
         # Miscellaneous
-        xdg-user-dirs gnome-keyring libsecret
+        xdg-user-dirs gnome-keyring libsecret fuse2 fuse3 flatseal
     )
 
     local failed=()

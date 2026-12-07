@@ -116,3 +116,15 @@ alias tb='nc termbin.com 9999'
 abbr -a hval "hyprctl eval ''"
 abbr -a matu-nmtui "NEWT_COLORS=(string join ' ' (cat ~/.config/nmtui/palette)) nmtui"
 set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/ssh-agent.socket"
+set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/ssh-agent.socket"
+set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/ssh-agent.socket"
+
+# Straight stuff
+alias sybau='sudo pacman -Syu'
+
+# Flatpak fixes
+for dir in "$HOME/.local/share/flatpak/exports/share" "/var/lib/flatpak/exports/share"
+    if test -d "$dir"; and not contains "$dir" $XDG_DATA_DIRS
+        set -gx --path XDG_DATA_DIRS "$dir" $XDG_DATA_DIRS
+    end
+end
