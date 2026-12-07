@@ -23,7 +23,7 @@ install_packages() {
         waypaper wl-clipboard wofi cliphist wl-clipboard git nano librsvg man kanshi
 
         # Multimedia Keys, Brightness, and Media Players
-        brightnessctl playerctl
+        brightnessctl playerctl swayimg
 
         # GTK and Qt Theming
         adw-gtk-theme qt5-wayland qt6-wayland qt6ct papirus-icon-theme

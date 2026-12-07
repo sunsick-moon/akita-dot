@@ -52,6 +52,7 @@ sudo systemctl enable --now tuned
 systemctl --user daemon-reload
 systemctl --user enable --now gnome-keyring-daemon.socket
 gnome-keyring-daemon --start --components=secrets
+xdg-mime default swayimg.desktop image/jpeg image/png image/gif image/webp image/bmp image/tiff image/svg+xml image/avif image/heif image/x-icon
 xdg-user-dirs-update
 
 if command -v fish &>/dev/null && [[ "$SHELL" != *fish ]]; then

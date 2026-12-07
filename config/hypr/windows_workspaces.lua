@@ -1,7 +1,7 @@
 local colors = require("colors")
 ---- Windows and workspaces ----
 hl.window_rule({
-    match = { class = "^(spf|org\\.gnome\\.Nautilus|kittyfloat|xdg-desktop-portal-gtk|io\\.missioncenter\\.MissionCenter)$" },
+    match = { class = "^(spf|org\\.gnome\\.Nautilus|kittyfloat|xdg-desktop-portal-gtk|io\\.missioncenter\\.MissionCenter|swayimg)$" },
     float = true,
     center = true,
     border_size = 1,
