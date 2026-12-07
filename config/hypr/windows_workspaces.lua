@@ -7,7 +7,7 @@ hl.window_rule({
     border_size = 1,
     border_color = colors.active_border .. " " .. colors.inactive_border,
     opacity = "1 override 0.8 override",
-    size = {"(monitor_w*0.85)", "(monitor_h*0.75)"},
+    size = { "(monitor_w*0.85)", "(monitor_h*0.75)" },
 })
 
 hl.window_rule({
@@ -34,8 +34,8 @@ hl.window_rule({
 -- Fixes
 -- See: https://wiki.archlinux.org/title/Hyprland#Jetbrains_apps_focus_issues
 hl.window_rule({
-    name  = "fix-xwayland-steal-focus",
-    match = { xwayland = true },
+    name             = "fix-xwayland-steal-focus",
+    match            = { xwayland = true },
 
     no_initial_focus = true,
 })
