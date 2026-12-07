@@ -17,7 +17,7 @@ hl.bind(Main .. " + CTRL + SHIFT + S", hl.dsp.exec_cmd(App.shot_full))
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind("CTRL + SHIFT + ESCAPE", hl.dsp.exec_cmd("missioncenter"))
 hl.bind("CTRL + SHIFT + ESCAPE", hl.dsp.exec_cmd("missioncenter"))
-hl.bind("mouse:274", hl.dsp.window.drag(), { mouse = true })
+hl.bind("SHIFT + mouse:274", hl.dsp.window.drag(), { mouse = true })
 
 -- Windows resizing dwindle
 local function w_focus(frac)
