@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=GDM Minimal
+Description=Tema minimalista inspirado en GDM, con selector de sesion y menu de energia
+Author=Claude
+Version=1.0
+Website=
+Type=sddm-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=gdm-minimal
+Theme-API=2.0
+QtVersion=6
