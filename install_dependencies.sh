@@ -14,7 +14,7 @@ install_packages() {
         hyprland-qt-support xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
 
         # Audio
-        pipewire pipewire-alsa pipewire-pulse realtime-privileges wireplumber
+        pipewire pipewire-alsa pipewire-pulse realtime-privileges wireplumber pavucontrol
 
         # Applications and Utilities
         ark bat dolphin dos2unix eza fastfetch fish git gnome-themes-extra
