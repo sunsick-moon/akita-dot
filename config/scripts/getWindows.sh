@@ -1,20 +1,19 @@
-#!/bin/bash
+#!/bin/sh
 
-WS=$(hyprctl -j activeworkspace | jq '.id')
+workspace=$(hyprctl -j activeworkspace | jq -r '.id')
 
-hyprctl -j clients | jq -r --argjson ws "$WS" '
-    map(select(.workspace.id == $ws))
-    | map(
-        if .class == "kitty" then "Kitty"
-        elif .class == "org.kde.dolphin" then "Dolphin"
-        elif .class == "firefox" then "Firefox"
-        elif .class == "spf" then "Superfile"
-        elif .class == "dev.zed.Zed" then "Zed"
-        elif .class == "org.telegram.desktop" then "Telegram"
-        elif .class == "codium" then "VSCodium"
-        
-        else .title
-        end
-    )
-    | "\(join(" │ ")) │ (\(length))"
+hyprctl -j clients | jq -r --argjson ws "$workspace" '
+  def alias_names: {
+    "kitty": "Kitty",
+    "org.kde.dolphin": "Dolphin",
+    "firefox": "Firefox",
+    "spf": "Superfile",
+    "dev.zed.Zed": "Zed",
+    "org.telegram.desktop": "Telegram",
+    "codium": "VSCodium"
+  };
+
+  alias_names as $names
+  | [ .[] | select(.workspace.id == $ws) | $names[.class // ""] // $names[.title // ""] // .title ]
+  | "\(join(" │ ")) │ (\(length))"
 '

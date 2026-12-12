@@ -162,10 +162,11 @@
     "signal": 8,
     "interval": "once",
   },
+
+  "custom/scroll-windows-indicator": {
+    "exec": "~/.config/scripts/getWindows.sh",
+    "return-type": "string",
+    "format": "{}",
+    "interval": 1,
+  },
 }
-//"custom/scroll-windows-indicator": {
-//  "exec": "~/.config/scripts/getWindows.sh",
-//  "return-type": "string",
-//  "format": "{}",
-//  "interval": 1
-//},

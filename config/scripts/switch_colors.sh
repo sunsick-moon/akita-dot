@@ -58,12 +58,5 @@ if pgrep -x kitty > /dev/null; then
     pkill -USR1 kitty || true
 fi
 
-# 6. Aplicar Mako
-MAKO_SCRIPT="$HOME/.config/scripts/apply_mako.sh"
-if [ -f "$MAKO_SCRIPT" ]; then
-    echo "Ejecutando script de Mako..." >> "$LOG_FILE"
-    bash "$MAKO_SCRIPT" >> "$LOG_FILE" 2>&1
-fi
-
 echo "=== Proceso finalizado con éxito ===" >> "$LOG_FILE"
 exit 0

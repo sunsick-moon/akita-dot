@@ -1,19 +1,19 @@
-@define-color primary #ffb1c2;
-@define-color primary-container #ffd9e0;
+@define-color primary #bccf81;
+@define-color primary-container #d7eb9b;
 
-@define-color secondary #e4bdc4;
-@define-color secondary-container #ffd9e0;
+@define-color secondary #c3caa9;
+@define-color secondary-container #e0e6c4;
 
-@define-color tertiary #ecbe91;
-@define-color tertiary-container #ffdcbd;
+@define-color tertiary #a1d0c6;
+@define-color tertiary-container #bcece2;
 
-@define-color on-surface #efdee0;
+@define-color on-surface #e3e3d7;
 
-@define-color background #191113;
+@define-color background #13140d;
 
-@define-color outline #9e8c8f;
-@define-color outline-variant #514346;
+@define-color outline #909284;
+@define-color outline-variant #46483c;
 
-@define-color inverse-surface #efdee0;
-@define-color inverse-on-surface #382e30;
-@define-color inverse-primary #8d4a5b;
+@define-color inverse-surface #e3e3d7;
+@define-color inverse-on-surface #303129;
+@define-color inverse-primary #556524;
