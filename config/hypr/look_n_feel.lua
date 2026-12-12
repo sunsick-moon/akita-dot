@@ -3,19 +3,19 @@ local colors = require("colors")
 
 hl.config({
     general = {
-        gaps_in          = 2,
-        gaps_out         = 3,
+        gaps_in                 = 2,
+        gaps_out                = 3,
 
-        border_size      = 1,
+        border_size             = 1,
 
-        col              = {
+        col                     = {
             active_border = colors.active_border,
             inactive_border = colors.inactive_border,
         },
 
-        resize_on_border = true,
+        resize_on_border        = true,
         extend_border_grab_area = 25,
-        allow_tearing    = false,
+        allow_tearing           = false,
     },
 
     decoration = {
@@ -33,18 +33,18 @@ hl.config({
         },
 
         blur             = {
+            enabled           = true,
             new_optimizations = true,
-            enabled  = true,
-            size     = 8,
-            passes   = 2,
-            vibrancy = 0.5,
-            variant  = "kawase",
-            xray     = false,
-            popups   = false
+            size              = 8,
+            passes            = 2,
+            vibrancy          = 0.5,
+            variant           = "kawase",
+            xray              = false,
+            popups            = false
 
         },
 
-        glow = {
+        glow             = {
             enabled = false,
             color = { colors = { colors.active_border, colors.active_border }, angle = 20 },
             range = 15,

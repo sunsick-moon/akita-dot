@@ -1,7 +1,7 @@
 local Apps = require("app_vars")
 
 ---- Autostart ----
-hl.on("hyprland.start", function ()
+hl.on("hyprland.start", function()
     -- Apps and daemons (UWSM)
     --hl.exec_cmd(Apps.terminal)
     hl.exec_cmd(Apps.statusbar)
@@ -10,6 +10,8 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd(Apps.clip_text)
     hl.exec_cmd(Apps.clip_img)
     hl.exec_cmd(Apps.clamshell)
+    hl.exec_cmd(Apps.jamesdsp)
+    hl.exec_cmd(Apps.hyprsunset)
 
     -- Wallpaper and GTK
     hl.exec_cmd("uwsm app -s b -- waypaper --restore")

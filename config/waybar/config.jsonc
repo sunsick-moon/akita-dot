@@ -12,34 +12,26 @@
     "clock",
     "memory",
     "custom/clipboard",
+    "custom/hyprsunset",
+    "idle_inhibitor",
     "hyprland/window",
-    "privacy"
+    "privacy",
   ],
-  "modules-center": [
-    "hyprland/workspaces"
-  ],
+  "modules-center": ["hyprland/workspaces"],
   "modules-right": [
     "tray",
-    "idle_inhibitor",
     "network",
     "battery",
     "pulseaudio",
     "custom/tuned",
-    "custom/powermenu"
+    "custom/powermenu",
   ],
   // Modules setup
   "hyprland/workspaces": {
     "all-outputs": true,
     "format": "{icon}",
     "persistent-workspaces": {
-      "*": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
+      "*": [1, 2, 3, 4, 5, 6],
     },
     "format-icons": {
       "1": "Ⅰ",
@@ -53,31 +45,25 @@
       "9": "Ⅸ",
       "urgent": "⚠",
       "active": "◆",
-      "default": "★"
-    }
+      "default": "★",
+    },
   },
   "clock": {
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-    "format-alt": "{:%Y-%m-%d}"
+    "format-alt": "{:%Y-%m-%d}",
   },
   "hyprland/window": {
     "format": "<span font='15'>󰲌</span>  <span rise='4000'>{class}</span>",
-    "max-length": 30
+    "max-length": 30,
   },
   "memory": {
     "interval": 2,
-    "format": "<span font='15'></span>  <span rise='0000'>{used:0.1f} GB</span>"
+    "format": "<span font='15'></span>  <span rise='0000'>{used:0.1f} GB</span>",
   },
   "battery": {
     "format": "<span font='15'>{icon}</span>  <span rise='3000'>{capacity}%</span>",
     "format-charging": "󰂄  {capacity}%",
-    "format-icons": [
-      "",
-      "",
-      "",
-      "",
-      ""
-    ]
+    "format-icons": ["", "", "", "", ""],
   },
   "network": {
     "format-wifi": "<span font='15'>󰤨</span> <span rise='3000'>{essid}</span>",
@@ -85,7 +71,7 @@
     "tooltip-format": "{ifname} via {gwaddr} ✓",
     "format-linked": "{ifname} (No IP) ✓",
     "format-disconnected": " ?",
-    "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    "format-alt": "{ifname}: {ipaddr}/{cidr}",
   },
   "pulseaudio": {
     "format": "<span font='15'>{icon}</span> <span rise='3000'>{volume}%</span>  ",
@@ -98,22 +84,18 @@
       "phone": "",
       "portable": "",
       "car": "",
-      "default": [
-        "",
-        "",
-        ""
-      ]
+      "default": ["", "", ""],
     },
-    "on-click": "pavucontrol"
+    "on-click": "pavucontrol",
   },
   "tray": {
     "spacing": 6,
-    "icon-size": 14
+    "icon-size": 14,
   },
   "custom/power": {
     "format": "",
     "tooltip": false,
-    "on-click": "sh -c 'wlogout $WLOGOUT_FLAGS'"
+    "on-click": "sh -c 'wlogout $WLOGOUT_FLAGS'",
   },
   "custom/tuned": {
     "format": "{}",
@@ -122,7 +104,7 @@
     "interval": 3,
     "on-click": "~/.config/scripts/tuned_toggle.sh",
     "tooltip": true,
-    "tooltip-format": "Clic para cambiar perfil de TuneD stock"
+    "tooltip-format": "Clic para cambiar perfil de TuneD stock",
   },
   "custom/powermenu": {
     "format": "{}",
@@ -132,13 +114,13 @@
     "on-click": "~/.config/scripts/power_toggle.sh exec",
     "on-scroll-up": "~/.config/scripts/power_toggle.sh prev",
     "on-scroll-down": "~/.config/scripts/power_toggle.sh next",
-    "signal": 8
+    "signal": 8,
   },
   "custom/clipboard": {
     "format": "<span font='13'>󰅍</span>",
     "tooltip": false,
     "on-click": "uwsm app -- $HOME/.config/scripts/clipboard.sh",
-    "on-click-right": "cliphist wipe && rm -rf /tmp/cliphist-previews && notify-send -a 'Clipboard' 'Historial vaciado'"
+    "on-click-right": "cliphist wipe && rm -rf /tmp/cliphist-previews && notify-send -a 'Clipboard' 'Historial vaciado'",
   },
   "privacy": {
     "icon-spacing": 6,
@@ -148,30 +130,38 @@
       {
         "type": "screenshare",
         "tooltip": true,
-        "tooltip-icon-size": 16
+        "tooltip-icon-size": 16,
       },
       {
         "type": "audio-in",
         "tooltip": true,
-        "tooltip-icon-size": 16
-      }
+        "tooltip-icon-size": 16,
+      },
     ],
     "ignore": [
       {
         "type": "audio-in",
-        "name": "easyeffects_source"
-      }
-    ]
+        "name": "easyeffects_source",
+      },
+    ],
   },
   "idle_inhibitor": {
     "format": "{icon}",
     "format-icons": {
       "activated": "<span font='15'>󰅶</span>",
-      "deactivated": "<span font='15'>󰛊</span>"
+      "deactivated": "<span font='15'>󰛊</span>",
     },
     "tooltip-format-activated": "Modo cafeína: activo (pantalla encendida)",
-    "tooltip-format-deactivated": "Modo cafeína: inactivo"
-  }
+    "tooltip-format-deactivated": "Modo cafeína: inactivo",
+  },
+  "custom/hyprsunset": {
+    "format": "<span font='15'>{}</span>",
+    "return-type": "json",
+    "exec": "if pgrep -x hyprsunset > /dev/null; then echo '{\"text\": \"󰖨\", \"tooltip\": \"Filtro nocturno: Activo\", \"class\": \"active\"}'; else echo '{\"text\": \"\", \"tooltip\": \"Filtro nocturno: Inactivo\", \"class\": \"inactive\"}'; fi",
+    "on-click": "if pgrep -x hyprsunset > /dev/null; then pkill -x hyprsunset; else hyprsunset -t 4500 & fi; sleep 0.1; pkill -RTMIN+8 waybar",
+    "signal": 8,
+    "interval": "once",
+  },
 }
 //"custom/scroll-windows-indicator": {
 //  "exec": "~/.config/scripts/getWindows.sh",

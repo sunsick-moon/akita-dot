@@ -20,5 +20,7 @@ apps.idle = apps.bg .. "hypridle"
 apps.clip_text = apps.bg .. "wl-paste --type text --watch cliphist store"
 apps.clip_img = apps.bg .. "wl-paste --type image --watch cliphist store"
 apps.clamshell = apps.bg .. "kanshi"
+apps.jamesdsp = apps.bg .. "jamesdsp --tray"
+apps.hyprsunset = apps.bg .. "hyprsunset -t 4800"
 
 return apps

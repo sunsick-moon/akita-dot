@@ -11,7 +11,7 @@ install_packages() {
     local pkgs=(
         # Hyprland Ecosystem
         hypridle hyprlock hyprpaper hyprpolkitagent hyprshutdown
-        hyprland-qt-support xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
+        hyprland-qt-support xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprsunset
 
         # Audio
         pipewire pipewire-alsa pipewire-pulse realtime-privileges wireplumber pavucontrol
