@@ -1,20 +1,27 @@
 #!/bin/bash
 
-# Obtener el perfil activo actual de tuned
-current=$(tuned-adm active | awk '{print $4}')
+read -r current < /etc/tuned/active_profile 2>/dev/null
+current=${current//[[:space:]]/}
 
-# Definir el ciclo de perfiles que quieres alternar con un solo clic
 case "$current" in
-    "balanced")
-        tuned-adm profile desktop
-        notify-send "TuneD" "Perfil: Desktop (Rendimiento)" -t 2000
+    balanced)
+        next="desktop"
+        label="Desktop (performance)"
         ;;
-    "desktop")
-        tuned-adm profile powersave
-        notify-send "TuneD" "Perfil: Powersave (Ahorro)" -t 2000
+    desktop)
+        next="powersave"
+        label="Powersave (battery saving)"
         ;;
     *)
-        tuned-adm profile balanced
-        notify-send "TuneD" "Perfil: Balanced (Equilibrado)" -t 2000
+        next="balanced"
+        label="Balanced"
         ;;
 esac
+
+if tuned-adm profile "$next" >/dev/null 2>&1; then
+    notify-send "TuneD" "Profile: $label" -t 2000
+else
+    notify-send "TuneD" "Failed to switch to $label" -t 2000
+fi
+
+pkill -RTMIN+9 -x waybar

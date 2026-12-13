@@ -102,9 +102,10 @@
     "return-type": "json",
     "exec": "~/.config/scripts/tuned_status.sh",
     "interval": 3,
+    "signal": 9,
     "on-click": "~/.config/scripts/tuned_toggle.sh",
     "tooltip": true,
-    "tooltip-format": "Clic para cambiar perfil de TuneD stock",
+    "tooltip-format": "Click to switch the TuneD profile",
   },
   "custom/powermenu": {
     "format": "{}",
