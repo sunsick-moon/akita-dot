@@ -19,7 +19,7 @@ install_packages() {
         # Applications and Utilities
         ark bat dolphin dos2unix eza fastfetch fish git gnome-themes-extra
         grim jq kitty libappindicator mako matugen nautilus
-        networkmanager nvim reflector slurp superfile tuned uwsm waybar
+        networkmanager nvim reflector slurp superfile uwsm waybar
         waypaper wl-clipboard wofi cliphist wl-clipboard git nano librsvg man kanshi flatpak
 
         # Multimedia Keys, Brightness, and Media Players

@@ -23,7 +23,6 @@
     "network",
     "battery",
     "pulseaudio",
-    "custom/tuned",
     "custom/powermenu",
   ],
   // Modules setup
