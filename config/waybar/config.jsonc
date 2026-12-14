@@ -14,7 +14,6 @@
     "custom/clipboard",
     "custom/hyprsunset",
     "idle_inhibitor",
-    "hyprland/window",
     "privacy",
   ],
   "modules-center": ["hyprland/workspaces"],
@@ -23,6 +22,7 @@
     "network",
     "battery",
     "pulseaudio",
+    "power-profiles-daemon",
     "custom/powermenu",
   ],
   // Modules setup
@@ -168,5 +168,16 @@
     "return-type": "string",
     "format": "{}",
     "interval": 1,
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}nCPU driver: {cpu_driver}nPlatform driver: {platform_driver}",
+    "tooltip": true,
+    "format-icons": {
+      "default": "<span font='15'></span> <span rise='2500'>Balanced</span>",
+      "performance": "<span font='12'></span> <span rise='1500'>Perfomance</span>",
+      "balanced": "<span font='15'></span> <span rise='2500'>Balanced</span>",
+      "power-saver": "<span font='15'></span> <span rise='2500'>Powersave</span>",
+    },
   },
 }
