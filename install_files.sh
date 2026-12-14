@@ -4,7 +4,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 copy_folders() {
     local f_names=(
         fastfetch fish gtk-3.0 gtk-4.0 hypr kitty mako matugen
-        nmtui scripts superfile uwsm waybar waypaper wofi xdg-desktop-portal kanshi pipewire wireplumber
+        nmtui scripts superfile uwsm waybar waypaper wofi xdg-desktop-portal kanshi pipewire wireplumber fontconfig Kvantum fontconfig qt6ct kdeglobals
     )
 
     local failed=()
@@ -45,10 +45,10 @@ sudo gpasswd -a "$USER" realtime
 gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 systemctl --user enable --now hyprpolkitagent.service
-sudo systemctl mask power-profiles-daemon
-sudo systemctl stop power-profiles-daemon
-sudo systemctl disable --now tuned-ppd.service
-sudo systemctl enable --now tuned
+#sudo systemctl mask power-profiles-daemon
+#sudo systemctl stop power-profiles-daemon
+#sudo systemctl disable --now tuned-ppd.service
+#sudo systemctl enable --now tuned
 systemctl --user daemon-reload
 systemctl --user enable --now gnome-keyring-daemon.socket
 gnome-keyring-daemon --start --components=secrets

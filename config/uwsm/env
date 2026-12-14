@@ -6,6 +6,7 @@ export GTK_USE_PORTAL=1
 #  Toolkits & Theming
 export GTK_THEME="adw-gtk3-dark"
 export QT_QPA_PLATFORMTHEME="qt6ct"
+export QT_WAYLAND_DISABLE_WINDOWDECORATION="1"
 
 #  Wayland Backends
 # Prefer native Wayland with X11/XCB fallback
